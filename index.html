@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>เคาต์ดาวน์แมวสองตัว</title>
+<title>ปีใหม่ 2027 อยากให้อีฟได้ เค้าดาวท์ออนไลน์ สมหวังง ^^</title>
+<meta name="description" content="มานับถอยหลังปีใหม่ด้วยกันนะ">
+<meta property="og:title" content="ปีใหม่ 2027 อยากให้อีฟได้ เค้าดาวท์ออนไลน์ สมหวังง ^^">
+<meta property="og:description" content="มานับถอยหลังปีใหม่ด้วยกันนะ">
+<meta property="og:type" content="website">
 <meta name="claude:search" content="A cosy online New Year countdown party for two. Each person plays a cat, walks around a wide night scene, picks a view (rooftop, mountains, sea or forest), grills food together, chats in speech bubbles and sends wishes up as fireworks until midnight. Illustrated, Thai text, a small multiplayer game.">
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -75,7 +79,7 @@ header svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-lineca
 <style>
 #in,#fin{position:absolute;inset:0;display:grid;place-items:end center;padding:16px;background:linear-gradient(#0000 25%,#14233dd9 70%)}
 #in form,#fin div{width:min(420px,100%);background:var(--cream);color:var(--plum);border-radius:24px;padding:22px}
-h1,h2{margin:0;font-size:clamp(28px,8vw,36px);line-height:1.2}
+h1,h2{margin:0;font-size:clamp(24px,6.6vw,30px);line-height:1.2}
 #in p,#fin p{margin:6px 0 14px}
 #pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 #pick button{background:#f3d9c0;padding:6px 6px 10px;font-weight:700}
@@ -86,11 +90,11 @@ h1,h2{margin:0;font-size:clamp(28px,8vw,36px);line-height:1.2}
 #fin{background:none;place-items:start center;padding-top:112px;pointer-events:none}#fin div{pointer-events:auto}#fin div{text-align:center}
 #fin svg{width:52px}
 </style>
-<section id="in"><form id="enter"><h1>เคาต์ดาวน์แมวสองตัว</h1><p>มานับถอยหลังปีใหม่ด้วยกัน เลือกวิวที่อยากไปได้เลย</p>
+<section id="in"><form id="enter"><h1>ปีใหม่ 2027 อยากให้อีฟได้ เค้าดาวท์ออนไลน์ <span style="white-space:nowrap">สมหวังง ^^</span></h1><p>มานับถอยหลังปีใหม่ด้วยกันนะ</p>
 <div id="pick"><button type="button" id="pw" aria-pressed="false"><canvas width="220" height="220"></canvas>แมวขาว</button><button type="button" id="po" aria-pressed="true"><canvas width="220" height="220"></canvas>แมวส้ม</button></div>
 <input id="nm" maxlength="14" autocomplete="off" aria-label="ชื่อของคุณ" placeholder="ให้เรียกว่าอะไรดี"><button class="big">เข้าปาร์ตี้</button></form></section>
 <section id="fin" hidden><div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#2f9e6b"/><path d="M14 25l7 7 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h2>สวัสดีปีใหม่ 2027</h2><p style="font-size:19px">ปีหน้าขอให้ได้ไปเที่ยวจริงๆ นะ</p><button class="big" id="cont">ดูพลุต่อ</button></div></section>
+<h2>สวัสดีปีใหม่ 2027</h2><p style="font-size:19px">ปีหน้าไปเค้า offline กันนะ เจ้าเหมียว</p><button class="big" id="cont">นั่งเล่นกันต่อ</button></div></section>
 </div>
 <script>
 {
@@ -242,7 +246,7 @@ function pts(kind){const a=[],n=calm?26:64;
 function rocket(x,y,kind,col,text){rockets.push({x0:x+rnd(-30,30),x,y,t:now(),kind,col,text})}
 const skyY=()=>Math.max(150/S,F0*.24);
 function wish(text,k){const x=W/2+[-1,1,0][slot%3]*Math.min(W*.17,140),y=mix(skyY(),F0-190,[.15,.6,.95][slot%3]);slot++;rocket(x,Math.max(y,skyY()),k=='w'?'heart':'round',k=='w'?'#ffb3d1':'#ffd27a',text)}
-function finale(){fin=true;finT=now();let n=0;const iv=setInterval(()=>{rocket(rnd(W*.15,W*.85),rnd(skyY()*.6,F0-150),n%3==1?'round':'paw',COL[n%5]);if(++n>(calm?12:46))clearInterval(iv)},calm?1600:650);setTimeout(()=>$('fin').hidden=false,10000)}
+function finale(){fin=true;finT=now();let n=0;const iv=setInterval(()=>{rocket(rnd(W*.15,W*.85),rnd(skyY()*.6,F0-150),n%3==1?'round':'paw',COL[n%5]);if(++n>(calm?12:46))clearInterval(iv)},calm?1600:650);setTimeout(()=>$('fin').hidden=false,calm?21000:32000)}
 function together(){lit=true;bursts.push({x:W/2,y:mix(skyY(),F0-150,.4),t:now(),p:pts('heart'),col:'#ff9db4',z:1.9},{x:W/2,y:mix(skyY(),F0-150,.4),t:now()+.35,p:pts('heart'),col:'#ffd27a',z:1.2});boom();const n=calm?10:28;for(let i=0;i<n;i++)lanterns.push({x:rnd(-.05,1.05),t:now()+rnd(.4,9),z:rnd(.5,1.15),v:rnd(11,16),o:rnd(0,6)})}
 $('cont').onclick=()=>$('fin').hidden=true;
 let fin=false,finT=0,target=MIDNIGHT,lastMin=false,lit=false,sat=false,lanterns=[],tick=0;
